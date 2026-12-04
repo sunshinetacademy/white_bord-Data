@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunshine T Academy × White Board — Editorial Edition</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Syne:wght@400;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet">
+  <!-- Favicon بصيغ مختلفة (Best Practice) -->
+  <link rel="icon" type="image/x-icon" href="./favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sunshine T Academy — بنحوّل الحلم لكود">
+  <meta property="og:description"
+    content="أكاديمية تعليم البرمجة للأطفال والمبتدئين في مصر — مهندسون حقيقيون، بيئة آمنة، شهادات معتمدة. سجّل الآن!">
+  <meta property="og:image" content="./favicon/apple-touch-icon.png">
+  <meta property="og:url" content="https://sunshinetacademy.github.io/Home/">
+  <meta property="og:site_name" content="Sunshine T Academy">
+  <meta name="twitter:card" content="./favicon/favicon-96x96 - Copy.jpg">
+  <meta name="twitter:title" content="Sunshine T Academy — بنحوّل الحلم لكود">
+  <meta name="twitter:description" content="أكاديمية تعليم البرمجة للأطفال والمبتدئين في مصر">
+  <style>
+    :root {
+      /* Palette الجديد — مختلف تماماً */
+      --cream: #F5F1E8;
+      --cream-dark: #EBE4D5;
+      --forest: #1B4332;
+      --forest-light: #2D6A4F;
+      --terracotta: #E07A5F;
+      --terracotta-dark: #C4654D;
+      --charcoal: #2D2D2D;
+      --charcoal-light: #4A4A4A;
+      --sage: #A8D5BA;
+      --mustard: #F2CC8F;
+      --white: #FFFFFF;
+      --shadow: 0 20px 60px rgba(27, 67, 50, 0.12);
+      --shadow-hover: 0 30px 80px rgba(27, 67, 50, 0.2);
+      --radius: 24px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-size: 16px;
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--forest);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.15s ease-out;
+    }
+
+    /* ===== LOADER ===== */
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: var(--forest);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    .loader-text span {
+      display: inline-block;
+      animation: slideUp 0.6s ease forwards;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(245, 241, 232, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(27, 67, 50, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .nav.scrolled {
+      padding: 15px 40px;
+      background: rgba(245, 241, 232, 0.95);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--forest);
+    }
+
+    .nav-logo-icon {
+      width: 45px;
+      height: 45px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      font-size: 1.3rem;
+      box-shadow: 0 4px 15px rgba(224, 122, 95, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--forest);
+      color: var(--cream) !important;
+      padding: 10px 24px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--terracotta);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(224, 122, 95, 0.4);
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      padding: 140px 40px 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
+      opacity: 0.4;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      right: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--mustard) 0%, transparent 70%);
+      opacity: 0.3;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(30px, -30px) scale(1.1);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(27, 67, 50, 0.1);
+      border: 1px solid rgba(27, 67, 50, 0.1);
+    }
+
+    .hero-tag .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.3);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 25px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .accent {
+      color: var(--terracotta);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .accent::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      right: 0;
+      left: 0;
+      height: 12px;
+      background: var(--mustard);
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--charcoal-light);
+      margin-bottom: 40px;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--cream);
+      box-shadow: 0 8px 25px rgba(27, 67, 50, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(224, 122, 95, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--forest);
+      border: 2px solid var(--forest);
+    }
+
+    .btn-secondary:hover {
+      background: var(--forest);
+      color: var(--cream);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      position: relative;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--charcoal-light);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    /* Hero Visual */
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      height: 600px;
+    }
+
+    .visual-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .visual-card:hover {
+      transform: translateY(-10px) rotate(0deg) !important;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .vc-1 {
+      top: 0;
+      right: 0;
+      width: 280px;
+      transform: rotate(-3deg);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    .vc-2 {
+      top: 150px;
+      left: 0;
+      width: 240px;
+      transform: rotate(2deg);
+      animation: floatCard 7s ease-in-out infinite reverse;
+    }
+
+    .vc-3 {
+      bottom: 100px;
+      right: 50px;
+      width: 260px;
+      transform: rotate(-2deg);
+      animation: floatCard 8s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--rot, 0deg));
+      }
+
+      50% {
+        transform: translateY(-15px) rotate(var(--rot, 0deg));
+      }
+    }
+
+    .vc-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .vc-title {
+      font-weight: 900;
+      color: var(--forest);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .vc-desc {
+      font-size: 0.9rem;
+      color: var(--charcoal-light);
+    }
+
+    .vc-badge {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      background: var(--forest);
+      color: var(--cream);
+      padding: 20px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 60px;
+      animation: scroll 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      color: var(--terracotta);
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 100px 40px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 60px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: var(--forest);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--charcoal-light);
+      line-height: 1.8;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .about-img {
+      position: absolute;
+      width: 30vw;
+      height: 30vh;
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      font-size: 8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-1 {
+      top: 0;
+      right: 20%;
+    }
+
+    .about-img-2 {
+      bottom: 0;
+      left: 60%;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+      width: 40%;
+      height: 40%;
+      font-size: 5rem;
+    }
+
+    .about-content h3 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--forest);
+      margin-bottom: 25px;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      color: var(--charcoal-light);
+      margin-bottom: 30px;
+      line-height: 2;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .feature {
+      background: var(--cream);
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      border-right: 4px solid var(--terracotta);
+      transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: translateX(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-weight: 900;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    /* ===== TRACKS ===== */
+    .tracks {
+      background: var(--cream);
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .track-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .track-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .track-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Asymmetric grid */
+    .track-card:nth-child(1) {
+      grid-column: span 6;
+    }
+
+    .track-card:nth-child(2) {
+      grid-column: span 6;
+    }
+
+    .track-card:nth-child(3) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(4) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(5) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(6) {
+      grid-column: span 6;
+    }
+
+    .track-card:nth-child(7) {
+      grid-column: span 6;
+    }
+
+    .track-card:nth-child(8) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(9) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(10) {
+      grid-column: span 4;
+    }
+
+    .track-card:nth-child(11) {
+      grid-column: span 6;
+    }
+
+    .track-card:nth-child(12) {
+      grid-column: span 6;
+    }
+
+    .track-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      transition: all 0.4s ease;
+    }
+
+    .track-card:hover .track-icon {
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+      transform: rotate(-10deg) scale(1.1);
+    }
+
+    .track-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    .track-desc {
+      color: var(--charcoal-light);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .track-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(27, 67, 50, 0.1);
+    }
+
+    .track-count {
+      background: var(--cream);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .track-arrow {
+      width: 40px;
+      height: 40px;
+      background: var(--forest);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream);
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+    }
+
+    .track-card:hover .track-arrow {
+      background: var(--terracotta);
+      transform: translateX(-5px);
+    }
+
+    /* ===== COURSES ===== */
+    .courses {
+      background: var(--white);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(27, 67, 50, 0.1);
+    }
+
+    .filter-tab {
+      padding: 10px 22px;
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 30px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--charcoal);
+    }
+
+    .filter-tab:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .filter-tab.active {
+      background: var(--forest);
+      color: var(--cream);
+      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.3);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 25px;
+    }
+
+    .course-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      background: var(--white);
+    }
+
+    .course-card.featured {
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      color: var(--cream);
+    }
+
+    .course-card.featured::before {
+      content: '⭐ مميز';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .course-card.featured .course-title,
+    .course-card.featured .meta-value {
+      color: var(--cream);
+    }
+
+    .course-card.featured .course-desc,
+    .course-card.featured .meta-label {
+      color: rgba(245, 241, 232, 0.8);
+    }
+
+    .course-card.featured .meta-item {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .course-header {
+      display: flex;
+      align-items: start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .course-icon {
+      width: 65px;
+      height: 65px;
+      background: var(--white);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .course-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--forest);
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .course-track {
+      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    .course-desc {
+      color: var(--charcoal-light);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    .course-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .meta-item {
+      background: var(--white);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--charcoal-light);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--forest);
+    }
+
+    .course-pricing {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      padding: 20px;
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      border: 1px solid rgba(27, 67, 50, 0.08);
+    }
+
+    .price-original {
+      font-size: 1rem;
+      color: var(--charcoal-light);
+      text-decoration: line-through;
+      position: relative;
+    }
+
+    .price-original::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transform: rotate(-10deg);
+    }
+
+    .price-discount {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--charcoal-light);
+      font-weight: 600;
+    }
+
+    .discount-badge {
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-right: auto;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-details {
+      flex: 1;
+      padding: 12px;
+      background: var(--forest);
+      color: var(--cream);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-details:hover {
+      background: var(--terracotta);
+    }
+
+    .btn-enroll {
+      padding: 12px 24px;
+      background: var(--terracotta);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-enroll:hover {
+      background: var(--forest);
+      transform: translateY(-2px);
+    }
+
+    /* Accordion */
+    .course-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      margin-top: 15px;
+    }
+
+    .course-details.active {
+      max-height: 2000px;
+      padding: 25px;
+    }
+
+    .details-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--forest);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .details-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--terracotta);
+      border-radius: 2px;
+    }
+
+    .level-item {
+      background: var(--white);
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      margin-bottom: 12px;
+      border-right: 4px solid var(--terracotta);
+    }
+
+    .level-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .level-name {
+      font-weight: 900;
+      color: var(--forest);
+    }
+
+    .level-badge {
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .level-content ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .level-content li {
+      padding: 6px 0;
+      padding-right: 25px;
+      position: relative;
+      color: var(--charcoal-light);
+      font-size: 0.9rem;
+    }
+
+    .level-content li::before {
+      content: '✓';
+      position: absolute;
+      right: 0;
+      color: var(--terracotta);
+      font-weight: 900;
+    }
+
+    .projects-box {
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      color: var(--cream);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .projects-box h5 {
+      color: var(--mustard);
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .projects-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .projects-box li {
+      padding: 8px 0;
+      padding-right: 25px;
+      position: relative;
+      color: rgba(245, 241, 232, 0.9);
+      font-size: 0.9rem;
+    }
+
+    .projects-box li::before {
+      content: '🎯';
+      position: absolute;
+      right: 0;
+    }
+
+    .media-placeholder {
+      background: var(--cream-dark);
+      border: 2px dashed rgba(27, 67, 50, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 25px;
+      text-align: center;
+      color: var(--charcoal-light);
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--forest), var(--forest-light));
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--terracotta) 0%, transparent 70%);
+      opacity: 0.3;
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--mustard) 0%, transparent 70%);
+      opacity: 0.2;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .cta-title .accent {
+      color: var(--terracotta);
+    }
+
+    .cta-desc {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .cta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      background: var(--terracotta);
+      color: var(--white);
+      padding: 20px 40px;
+      border-radius: 60px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 10px 40px rgba(224, 122, 95, 0.4);
+      transition: all 0.3s ease;
+      direction: ltr;
+    }
+
+    .cta-phone:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 50px rgba(224, 122, 95, 0.6);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 60px 40px 30px;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .footer-brand h3 span {
+      color: var(--terracotta);
+    }
+
+    .footer-brand p {
+      color: rgba(245, 241, 232, 0.7);
+      line-height: 1.8;
+    }
+
+    .footer-col h4 {
+      color: var(--terracotta);
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      color: rgba(245, 241, 232, 0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--terracotta);
+    }
+
+    .footer-bottom {
+      padding-top: 30px;
+      border-top: 1px solid rgba(245, 241, 232, 0.1);
+      text-align: center;
+      color: rgba(245, 241, 232, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 968px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 120px 20px 60px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .tracks-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .track-card:nth-child(n) {
+        grid-column: span 1;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+
+      .nav {
+        padding: 15px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-phone {
+        font-size: 1.3rem;
+        padding: 15px 30px;
+      }
+    }
+
+    /* Hide custom cursor on touch devices */
+    @media (hover: none) {
+
+      .cursor-dot,
+      .cursor-outline {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-text" style="font-size: 6vw; font-weight: bold; font-family:'cyreal';">
+      <span style="animation-delay: 0s">🔆</span>
+      <span style="animation-delay: 0s">T</span>
+      <span style="animation-delay: 0s"> </span>
+      <span style="animation-delay: 0s">e</span>
+      <span style="animation-delay: 0.1s">n</span>
+      <span style="animation-delay: 0.2s">i</span>
+      <span style="animation-delay: 0.3s">h</span>
+      <span style="animation-delay: 0.4s">s</span>
+      <span style="animation-delay: 0.5s">n</span>
+      <span style="animation-delay: 0.6s">u</span>
+      <span style="animation-delay: 0.7s">S</span>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><img src="./favicon/favicon.ico" alt="Sunshine T Academy Logo"></div>
+      <div>Sunshine T <span style="color: var(--terracotta)">Academy</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">عن الشراكة</a></li>
+      <li><a href="#tracks">التراكات</a></li>
+      <li><a href="#courses">المواد والأسعار</a></li>
+      <li><a href="#contact" class="nav-cta">احجز الآن</a></li>
+    </ul>
+    <button class="mobile-toggle">☰</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        شراكة تعليمية • Sunshine T × White Board
+      </div>
+
+      <h1 class="hero-title">
+        اختار مسارك…<br>
+        وابدأ <span class="accent">تصنع مستقبلك</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        برامج تعليمية في البرمجة والتكنولوجيا والتصميم، بمحتوى عملي ومستويات تناسب بداية كل طالب.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#courses" class="btn btn-primary">استكشف المواد ↓</a>
+        <a href="#contact" class="btn btn-secondary">اسأل عن التسجيل</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">12</div>
+          <div class="stat-label">تراك تعليمي</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">33</div>
+          <div class="stat-label">مادة وبرنامج</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50%</div>
+          <div class="stat-label">خصم محدود</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-card vc-1" style="--rot: -3deg">
+        <div class="vc-icon">🎨</div>
+        <div class="vc-title">التصميم الجرافيكي</div>
+        <div class="vc-desc">Canva • Photoshop • AI</div>
+        <div class="vc-badge">4 مواد</div>
+      </div>
+      <div class="visual-card vc-2" style="--rot: 2deg">
+        <div class="vc-icon">🛡️</div>
+        <div class="vc-title">الأمن السيبراني</div>
+        <div class="vc-desc">من الأساسيات لـ Bug Bounty</div>
+        <div class="vc-badge">6 مواد</div>
+      </div>
+      <div class="visual-card vc-3" style="--rot: -2deg">
+        <div class="vc-icon">🤖</div>
+        <div class="vc-title">الروبوتات</div>
+        <div class="vc-desc">Arduino + ESP32</div>
+        <div class="vc-badge">مشروعات حقيقية</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-item">برمجة الأطفال</div>
+      <div class="marquee-item">تطوير الويب</div>
+      <div class="marquee-item">الذكاء الاصطناعي</div>
+      <div class="marquee-item">الأمن السيبراني</div>
+      <div class="marquee-item">الروبوتات</div>
+      <div class="marquee-item">التصميم الجرافيكي</div>
+      <div class="marquee-item">تحليل البيانات</div>
+      <div class="marquee-item">تطوير التطبيقات</div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-item">برمجة الأطفال</div>
+      <div class="marquee-item">تطوير الويب</div>
+      <div class="marquee-item">الذكاء الاصطناعي</div>
+      <div class="marquee-item">الأمن السيبراني</div>
+      <div class="marquee-item">الروبوتات</div>
+      <div class="marquee-item">التصميم الجرافيكي</div>
+      <div class="marquee-item">تحليل البيانات</div>
+      <div class="marquee-item">تطوير التطبيقات</div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">About Us</div>
+          <h2 class="section-title">مين إحنا؟</h2>
+        </div>
+        <p class="section-desc">تعليم واضح، تطبيق عملي، ومشروعات يقدر الطالب يعرضها.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-img about-img-1"><img src="./img/back-logo.png" alt="Sunshine T Academy Logo"
+              style="width: auto; height: 100%;"></div>
+          <div class="about-img about-img-2"><img src="./favicon/favicon.svg" alt="sunshine t logo"
+              style="width: auto; height: 100%;"></div>
+        </div>
+
+        <div class="about-content reveal">
+          <h3>Sunshine T Academy</h3>
+          <p>
+            أكاديمية متخصصة في تعليم البرمجة والتكنولوجيا للأطفال والمبتدئين في مصر. بنقدّم مسارات ومستويات متنوعة تساعد
+            الطالب يتعلم خطوة بخطوة ويطبّق اللي اتعلمه في مشروعات عملية.
+          </p>
+
+          <div class="about-features">
+            <div class="feature">
+              <div class="feature-icon">💻</div>
+              <div class="feature-title">تعلم عملي</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">📊</div>
+              <div class="feature-title">مستويات متدرجة</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🎯</div>
+              <div class="feature-title">مشروعات تطبيقية</div>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🏆</div>
+              <div class="feature-title">شهادة إتمام</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracks -->
+  <section class="tracks" id="tracks">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Learning Tracks</div>
+          <h2 class="section-title">التراكات التعليمية</h2>
+        </div>
+        <p class="section-desc">كل تراك بيضم مجموعة مواد مرتبطة بمجال واحد. اضغط على أي تراك لعرض مواده.</p>
+      </div>
+
+      <div class="tracks-grid" id="tracksGrid"></div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="courses" id="courses">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Courses & Prices</div>
+          <h2 class="section-title">المواد والأسعار</h2>
+        </div>
+        <p class="section-desc">السعر الأساسي للكورس، وسعر العرض بعد خصم 50% لفترة محدودة.</p>
+      </div>
+
+      <div class="filter-tabs reveal" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">كل المواد</button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+
+      <div class="reveal"
+        style="text-align: center; margin-top: 50px; padding: 25px; background: var(--cream); border-radius: var(--radius); border: 1px dashed rgba(27,67,50,0.2);">
+        <p style="color: var(--charcoal-light); font-size: 0.9rem; line-height: 1.9;">
+          <strong style="color: var(--forest);">ملاحظات الأسعار:</strong> الخصم المعروض 50% من السعر الأساسي الموجود في
+          ملف الأكاديمية، ويُطبّق لفترة محدودة. سعر ICT المدرسي شهري وليس سعر كورس كامل. يُرجى تأكيد تفاصيل الاشتراك
+          ومواعيد المجموعات عند التسجيل.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-content reveal">
+      <h2 class="cta-title">جاهز تبدأ <span class="accent">رحلتك؟</span></h2>
+      <p class="cta-desc">احجز مكانك دلوقتي واستفد من خصم 50% لفترة محدودة</p>
+      <a href="https://wa.me/201080680930" class="cta-phone" target="_blank">
+        <span>📞</span>
+        <span>01080680930</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Sunshine T <span>Academy</span></h3>
+        <p>بنحوّل الحلم لكود 🌟<br>شراكة تعليمية مع White Board Center</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#about">عن الشراكة</a></li>
+          <li><a href="#tracks">التراكات</a></li>
+          <li><a href="#courses">المواد</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="tel:01080680930">01080680930</a></li>
+          <li><a href="https://wa.me/201080680930" target="_blank">واتساب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Sunshine T Academy × White Board. جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    // ===== DATA =====
+    const tracksData = [
+      { id: 1, icon: '🧩', name: 'برمجة الأطفال', courses: ['Code.org', 'ScratchJr', 'Scratch', 'Scratch متقدم'], count: 4 },
+      { id: 2, icon: '💻', name: 'علوم الكمبيوتر', courses: ['مهارات الكمبيوتر', 'Java'], count: 2 },
+      { id: 3, icon: '📱', name: 'تطوير التطبيقات', courses: ['MIT App Inventor', 'Dart'], count: 2 },
+      { id: 4, icon: '🎮', name: 'تطوير الألعاب والبرمجة', courses: ['Python — المستوى الأول', 'Python — المستوى المتقدم'], count: 2 },
+      { id: 5, icon: '🌐', name: 'تطوير الويب', courses: ['HTML + CSS', 'JavaScript', 'React', 'Backend Development'], count: 4 },
+      { id: 6, icon: '📊', name: 'تحليل البيانات', courses: ['SQL وقواعد البيانات', 'تحليل البيانات'], count: 2 },
+      { id: 7, icon: '🤖', name: 'الروبوتات والإلكترونيات', courses: ['Arduino & ESP32 Robotics'], count: 1 },
+      { id: 8, icon: '📝', name: 'مهارات Microsoft', courses: ['Microsoft Word', 'Microsoft PowerPoint', 'Microsoft Excel'], count: 3 },
+      { id: 9, icon: '🎨', name: 'التصميم الجرافيكي', courses: ['Canva Design', 'التصميم بالذكاء الاصطناعي', 'Adobe Photoshop', 'Adobe Illustrator'], count: 4 },
+      { id: 10, icon: '🛡️', name: 'الأمن السيبراني', courses: ['أساسيات الأمن السيبراني', 'الشبكات وIT', 'Linux', 'SOC Analyst', 'Bug Bounty', 'أمن التطبيقات'], count: 6 },
+      { id: 11, icon: '🏫', name: 'ICT المدرسي', courses: ['ICT المدرسي'], count: 1 },
+      { id: 12, icon: '⚙️', name: 'الذكاء الاصطناعي والأتمتة', courses: ['أساسيات الذكاء الاصطناعي والأتمتة', 'Power Automate Desktop'], count: 2 }
+    ];
+
+    const coursesData = [
+      { id: 1, icon: '🧩', name: 'Code.org', track: 'برمجة الأطفال', desc: 'ابدأ التفكير البرمجي من خلال ألغاز وأنشطة تفاعلية مناسبة للصغار.', sessions: 8, levels: 1, price: 800, discount: 400 },
+      { id: 2, icon: '🐣', name: 'ScratchJr', track: 'برمجة الأطفال', desc: 'اصنع قصصًا ورسومًا متحركة بسيطة باستخدام البلوكات.', sessions: 10, levels: 1, price: 1000, discount: 500 },
+      { id: 3, icon: '💻', name: 'مهارات الكمبيوتر', track: 'علوم الكمبيوتر', desc: 'تعرّف على الكمبيوتر والملفات والإنترنت والمهارات الرقمية الأساسية.', sessions: 12, levels: 1, price: 1200, discount: 600 },
+      { id: 4, icon: '🎨', name: 'Scratch', track: 'برمجة الأطفال', desc: 'صمّم ألعابًا وقصصًا تفاعلية وتعلّم أساسيات البرمجة بالبلوكات.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 5, icon: '🕹️', name: 'Scratch متقدم', track: 'برمجة الأطفال', desc: 'طوّر ألعابًا أكثر تقدمًا باستخدام المتغيرات والرسائل والمنطق.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 6, icon: '📱', name: 'MIT App Inventor', track: 'تطوير التطبيقات', desc: 'صمّم تطبيقات أندرويد بواجهات عملية وبرمجة مرئية.', sessions: 20, levels: 1, price: 2000, discount: 1000 },
+      { id: 7, icon: '🐍', name: 'Python — المستوى الأول', track: 'تطوير الألعاب والبرمجة', desc: 'تعلّم المتغيرات والشروط والحلقات والدوال وابنِ مشاريع صغيرة.', sessions: 24, levels: 2, price: 2400, discount: 1200 },
+      { id: 8, icon: '🚀', name: 'Python — المستوى المتقدم', track: 'تطوير الألعاب والبرمجة', desc: 'وسّع مهاراتك في هياكل البيانات والملفات والمشاريع التطبيقية.', sessions: 24, levels: 1, price: 2400, discount: 1200 },
+      { id: 9, icon: '🌐', name: 'HTML + CSS', track: 'تطوير الويب', desc: 'ابنِ صفحات ويب من الصفر وتعلّم التصميم المتجاوب.', sessions: 16, levels: 2, price: 1600, discount: 800 },
+      { id: 10, icon: '⚡', name: 'JavaScript', track: 'تطوير الويب', desc: 'أضف التفاعل إلى صفحات الويب وتعلّم أساسيات منطق الواجهة.', sessions: 24, levels: 2, price: 2400, discount: 1200 },
+      { id: 11, icon: '⚛️', name: 'React', track: 'تطوير الويب', desc: 'ابنِ واجهات حديثة باستخدام المكونات وإدارة الحالة الأساسية.', sessions: 20, levels: 2, price: 2000, discount: 1000 },
+      { id: 12, icon: '🛠️', name: 'Backend Development', track: 'تطوير الويب', desc: 'تعرّف على الخوادم وواجهات API وقواعد البيانات وبناء تطبيق متكامل.', sessions: 24, levels: 2, price: 2400, discount: 1200 },
+      { id: 13, icon: '🗃️', name: 'SQL وقواعد البيانات', track: 'تحليل البيانات', desc: 'تعلّم تصميم الجداول والاستعلامات واستخراج البيانات باستخدام SQL.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 14, icon: '📊', name: 'تحليل البيانات', track: 'تحليل البيانات', desc: 'نظّم البيانات ونظّفها وحلّلها واعرض النتائج باستخدام أدوات مناسبة للمستوى.', sessions: 24, levels: 2, price: 2400, discount: 1200 },
+      { id: 15, icon: '🎯', name: 'Dart', track: 'تطوير التطبيقات', desc: 'تعلّم أساسيات Dart تمهيدًا لتطوير التطبيقات وبناء منطقها.', sessions: 20, levels: 1, price: 2000, discount: 1000 },
+      { id: 16, icon: '🤖', name: 'Arduino & ESP32 Robotics', track: 'الروبوتات والإلكترونيات', desc: 'اجمع بين البرمجة والإلكترونيات والحساسات والمشروعات الروبوتية.', sessions: 24, levels: 2, price: 2400, discount: 1200 },
+      { id: 17, icon: '📝', name: 'Microsoft Word', track: 'مهارات Microsoft', desc: 'أنشئ مستندات منسّقة وتعلّم أدوات الكتابة الأساسية.', sessions: 8, levels: 1, price: 800, discount: 400 },
+      { id: 18, icon: '📽️', name: 'Microsoft PowerPoint', track: 'مهارات Microsoft', desc: 'صمّم عروضًا تقديمية واضحة وجذابة.', sessions: 8, levels: 1, price: 800, discount: 400 },
+      { id: 19, icon: '📈', name: 'Microsoft Excel', track: 'مهارات Microsoft', desc: 'استخدم الجداول والصيغ والفرز والرسوم البيانية لتنظيم البيانات.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 20, icon: '🖌️', name: 'Canva Design', track: 'التصميم الجرافيكي', desc: 'صمّم بوسترات وعروضًا ومحتوى للسوشيال ميديا.', sessions: 12, levels: 1, price: 1200, discount: 600 },
+      { id: 21, icon: '✨', name: 'التصميم بالذكاء الاصطناعي', track: 'التصميم الجرافيكي', desc: 'استخدم أدوات الذكاء الاصطناعي لدعم الأفكار والتصميم مع مراجعة النتائج.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 22, icon: '🖼️', name: 'Adobe Photoshop', track: 'التصميم الجرافيكي', desc: 'تعلّم تحرير الصور والطبقات والتحديدات والتصميمات العملية.', sessions: 20, levels: 1, price: 2000, discount: 1000 },
+      { id: 23, icon: '✒️', name: 'Adobe Illustrator', track: 'التصميم الجرافيكي', desc: 'تعلّم الرسوم المتجهة وتصميم الشعارات والأيقونات.', sessions: 20, levels: 1, price: 2000, discount: 1000 },
+      { id: 24, icon: '🛡️', name: 'أساسيات الأمن السيبراني', track: 'الأمن السيبراني', desc: 'افهم مبادئ الأمان والخصوصية والشبكات والاستخدام المسؤول.', sessions: 16, levels: 2, price: 1600, discount: 800 },
+      { id: 25, icon: '🌐', name: 'الشبكات وIT', track: 'الأمن السيبراني', desc: 'تعرّف على أساسيات الشبكات وأنظمة التشغيل واستكشاف الأعطال.', sessions: 20, levels: 2, price: 2000, discount: 1000 },
+      { id: 26, icon: '🐧', name: 'Linux', track: 'الأمن السيبراني', desc: 'تعرّف على بيئة Linux والأوامر وإدارة الملفات والصلاحيات.', sessions: 16, levels: 2, price: 1600, discount: 800 },
+      { id: 27, icon: '🔎', name: 'SOC Analyst', track: 'الأمن السيبراني', desc: 'مقدمة دفاعية في مراقبة التنبيهات وقراءة السجلات والاستجابة الأولية.', sessions: 24, levels: 1, price: 2400, discount: 1200 },
+      { id: 28, icon: '🐞', name: 'Bug Bounty', track: 'الأمن السيبراني', desc: 'مقدمة لاختبار أمان تطبيقات الويب ضمن النطاقات المصرّح بها فقط.', sessions: 24, levels: 1, price: 2400, discount: 1200 },
+      { id: 29, icon: '📲', name: 'أمن التطبيقات', track: 'الأمن السيبراني', desc: 'تعرّف على مبادئ حماية التطبيقات والثغرات الشائعة وطرق الوقاية.', sessions: 20, levels: 1, price: 2000, discount: 1000 },
+      { id: 30, icon: '🏫', name: 'ICT المدرسي', track: 'ICT المدرسي', desc: 'متابعة منهج ICT المدرسي للابتدائي والإعدادي والثانوي — 200 جنيه شهريًا.', sessions: 'شهريًا', levels: 1, price: 200, discount: 100, monthly: true },
+      { id: 31, icon: '⚙️', name: 'أساسيات الذكاء الاصطناعي والأتمتة', track: 'الذكاء الاصطناعي والأتمتة', desc: 'تعرّف على مفاهيم الذكاء الاصطناعي وبناء سير عمل وأتمتة مهام بسيطة بشكل مسؤول.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 32, icon: '🔗', name: 'Power Automate Desktop', track: 'الذكاء الاصطناعي والأتمتة', desc: 'تعلّم أتمتة مهام سطح المكتب المتكررة وبناء تدفقات عمل عملية.', sessions: 16, levels: 1, price: 1600, discount: 800 },
+      { id: 33, icon: '☕', name: 'Java', track: 'علوم الكمبيوتر', desc: 'تعلّم أساسيات البرمجة الكائنية وبناء تطبيقات ومشروعات بلغة Java.', sessions: 12, levels: 1, price: 1200, discount: 600 }
+    ];
+
+    // ===== RENDER =====
+    function renderTracks() {
+      const container = document.getElementById('tracksGrid');
+      container.innerHTML = tracksData.map(track => `
+    <div class="track-card reveal" onclick="filterByTrack('${track.name}')">
+      <div class="track-icon">${track.icon}</div>
+      <h3 class="track-title">${track.name}</h3>
+      <p class="track-desc">${track.courses.join(' • ')}</p>
+      <div class="track-meta">
+        <span class="track-count">${track.count} مادة داخل التراك</span>
+        <div class="track-arrow">←</div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function renderFilterTabs() {
+      const container = document.getElementById('filterTabs');
+      const uniqueTracks = [...new Set(coursesData.map(c => c.track))];
+
+      uniqueTracks.forEach(track => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-tab';
+        btn.dataset.filter = track;
+        btn.textContent = track;
+        btn.onclick = () => filterCourses(track);
+        container.appendChild(btn);
+      });
+
+      container.querySelector('[data-filter="all"]').onclick = () => filterCourses('all');
+    }
+
+    function renderCourses(filter = 'all') {
+      const container = document.getElementById('coursesGrid');
+      const filtered = filter === 'all' ? coursesData : coursesData.filter(c => c.track === filter);
+
+      container.innerHTML = filtered.map((course, idx) => `
+    <div class="course-card ${idx < 3 ? 'featured' : ''}" data-track="${course.track}">
+      <div class="course-header">
+        <div class="course-icon">${course.icon}</div>
+        <div class="course-title-group">
+          <h3 class="course-title">${course.name}</h3>
+          <div class="course-track">${course.track}</div>
+        </div>
+      </div>
+      
+      <p class="course-desc">${course.desc}</p>
+      
+      <div class="course-meta">
+        <div class="meta-item">
+          <div class="meta-label">المدة</div>
+          <div class="meta-value">${course.sessions} ${course.monthly ? '' : 'محاضرة'}</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">عدد المستويات</div>
+          <div class="meta-value">${course.levels} مستوى</div>
+        </div>
+      </div>
+      
+      <div class="course-pricing">
+        <div>
+          <div class="price-original">${course.price} ج</div>
+          <div class="price-discount">${course.discount} ج</div>
+          <div class="price-label">${course.monthly ? 'شهريًا' : 'للكورس'}</div>
+        </div>
+        <div class="discount-badge">-50%</div>
+      </div>
+      
+      <div class="course-actions">
+        <button class="btn-details" onclick="toggleDetails(${course.id})">
+          <span>التفاصيل</span>
+          <span class="arrow">＋</span>
+        </button>
+        <a href="https://wa.me/201080680930" class="btn-enroll" target="_blank">احجز</a>
+      </div>
+      
+      <div class="course-details" id="details-${course.id}">
+        <div class="details-section">
+          <h4 class="details-title">محتوى المادة</h4>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">المستوى الكامل</span>
+              <span class="level-badge">${course.sessions} ${course.monthly ? 'شهريًا' : 'محاضرة'} • ${course.levels} مستوى</span>
+            </div>
+            <div class="level-content">
+              <ul>
+                <li>شرح نظري مبسط للمفاهيم الأساسية</li>
+                <li>تطبيق عملي على مشاريع حقيقية</li>
+                <li>تمارين وتحديات تدريجية</li>
+                <li>مراجعة وتقييم مستمر</li>
+                <li>مشروع ختامي شامل</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="projects-box">
+          <h5>🎯 المخرجات والمشاريع</h5>
+          <ul>
+            <li>إتقان أساسيات ${course.name}</li>
+            <li>بناء ${course.levels} مشروع تطبيقي</li>
+            <li>شهادة إتمام معتمدة</li>
+            <li>جاهزية للمستوى التالي</li>
+          </ul>
+        </div>
+        
+        <div class="media-placeholder"><img src="./img/canva.gif" alt="Course Media" style="width: 100%; height: auto;"></div>
+        <div class="media-placeholder"><img src="./img/dart.gif" alt="Course Media" style="width: 100%; height: auto;"></div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function filterCourses(track) {
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.filter === track) tab.classList.add('active');
+      });
+      renderCourses(track);
+    }
+
+    function filterByTrack(trackName) {
+      filterCourses(trackName);
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleDetails(courseId) {
+      const details = document.getElementById(`details-${courseId}`);
+      const btn = details.previousElementSibling.querySelector('.btn-details');
+      const arrow = btn.querySelector('.arrow');
+      const isActive = details.classList.contains('active');
+
+      document.querySelectorAll('.course-details').forEach(d => {
+        d.classList.remove('active');
+        d.previousElementSibling.querySelector('.arrow').textContent = '＋';
+      });
+
+      if (!isActive) {
+        details.classList.add('active');
+        arrow.textContent = '－';
+      }
+    }
+
+    // ===== CUSTOM CURSOR =====
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorOutline = document.getElementById('cursorOutline');
+
+    window.addEventListener('mousemove', (e) => {
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+      cursorOutline.style.left = e.clientX - 20 + 'px';
+      cursorOutline.style.top = e.clientY - 20 + 'px';
+    });
+
+    document.querySelectorAll('a, button, .track-card, .course-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorOutline.style.transform = 'scale(1.5)';
+        cursorOutline.style.borderColor = 'var(--terracotta)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorOutline.style.transform = 'scale(1)';
+        cursorOutline.style.borderColor = 'var(--forest)';
+      });
+    });
+
+    // ===== SCROLL EFFECTS =====
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 100) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // ===== REVEAL ON SCROLL =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    function observeReveal() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        observeReveal();
+      }, 1500);
+    });
+
+    // ===== INIT =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTracks();
+      renderFilterTabs();
+      renderCourses();
+    });
+  </script>
+
+</body>
+
+</html>
